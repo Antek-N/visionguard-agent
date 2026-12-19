@@ -37,6 +37,9 @@ dev = [
     "types-Pillow",
 ]
 
+[project.scripts]
+visionguard = "visionguard.cli:app"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
