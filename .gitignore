@@ -152,6 +152,7 @@ activemq-data/
 # Environments
 .env
 .envrc
+.venv/
 .venv
 env/
 venv/
@@ -221,3 +222,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# VisionGuard specific
+.env
+data/
+.weights/
+*.pt
+*.onnx
+panoramas/
+.idea/
+.files/
+.chainlit/translations/
