@@ -148,6 +148,7 @@ visionguard-agent/
 │  │  └─ projection/           # Equirectangular → rectilinear
 │  └─ ui/app.py                # Chainlit
 ├─ tests/                      # Unit tests (no live API required)
+├─ .github/workflows/ci.yml    # Black, Ruff, mypy, pytest
 ├─ data/                       # Runtime pipeline folders (gitignored)
 ├─ readme_img/                 # Screenshots for this README
 ├─ .env.example
@@ -241,5 +242,7 @@ ruff check src tests
 mypy src/visionguard
 pytest
 ```
+
+GitHub Actions runs the same checks on pushes and pull requests to `main` and `develop`.
 
 Unit tests cover ledger semantics, config normalization, face / plate geometry, seam wrap, NMS, elliptical blur, panorama crop naming, CLIP validators, quarantine path resolution, and manifest export — without calling Gemini or downloading heavy YOLO weights in the suite.
