@@ -71,9 +71,7 @@ def _find_record(
     if rec is not None:
         return rec
 
-    inspected_abs = {
-        os.path.abspath(p) for p in inspected_paths if os.path.basename(p) == filename
-    }
+    inspected_abs = {os.path.abspath(p) for p in inspected_paths if os.path.basename(p) == filename}
     if inspected_abs:
         for candidate in state.records.values():
             if os.path.abspath(candidate.current_path) in inspected_abs:

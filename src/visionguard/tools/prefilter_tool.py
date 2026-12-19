@@ -39,9 +39,7 @@ def _unique_dest_path(destination_dir: str, filename: str) -> str:
     candidate_path = os.path.join(destination_dir, filename)
     counter = 1
     while os.path.exists(candidate_path):
-        candidate_path = os.path.join(
-            destination_dir, f"{file_base}__{int(time.time())}_{counter}{file_extension}"
-        )
+        candidate_path = os.path.join(destination_dir, f"{file_base}__{int(time.time())}_{counter}{file_extension}")
         counter += 1
     return candidate_path
 

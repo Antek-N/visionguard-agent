@@ -84,7 +84,7 @@ async def on_chat_start() -> None:
             step=1,
         ),
     ]
-    await cl.ChatSettings(settings_widgets).send()  # type: ignore[arg-type]
+    await cl.ChatSettings(settings_widgets).send()
 
     guide = f"**Output folder map:**\n```\n{FOLDER_GUIDE}\n```"
     if env_key:
@@ -139,9 +139,7 @@ async def on_settings_update(settings: dict) -> None:
         state = cl.user_session.get("pipeline_state")
         if isinstance(state, PipelineState):
             state.vlm_audit_max_images = max_images
-        await cl.Message(
-            content=f"VLM audit max images set to **{max_images}** for this session."
-        ).send()
+        await cl.Message(content=f"VLM audit max images set to **{max_images}** for this session.").send()
 
 
 @cl.on_message
@@ -164,9 +162,7 @@ async def on_message(message: cl.Message) -> None:
         return
 
     default_dir = cl.user_session.get("default_input_dir", PATH_INPUT)
-    vlm_max = _parse_vlm_max_images(
-        cl.user_session.get("vlm_audit_max_images", DEFAULT_VLM_AUDIT_MAX_IMAGES)
-    )
+    vlm_max = _parse_vlm_max_images(cl.user_session.get("vlm_audit_max_images", DEFAULT_VLM_AUDIT_MAX_IMAGES))
     history = cl.user_session.get("message_history") or []
     state: PipelineState = cl.user_session.get("pipeline_state") or PipelineState(
         api_key=api_key, vlm_audit_max_images=vlm_max
