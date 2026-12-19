@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionguard"
+version = "0.1.0"
+description = "Autonomous Dataset Curation & Privacy Anonymization Agent"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "torchvision",
+    "ultralytics",
+    "fast-alpr",
+    "onnxruntime",
+    "opencv-python-headless",
+    "pillow",
+    "piexif",
+    "huggingface-hub",
+    "numpy",
+    "pydantic>=2.0",
+    "pydantic-ai",
+    "google-genai",
+    "python-dotenv",
+    "typer",
+    "rich",
+    "chainlit",
+    "clip @ git+https://github.com/openai/CLIP.git",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "black>=24.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-Pillow",
+]
+
+[project.scripts]
+visionguard = "visionguard.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# Avoid broken optional logfire/opentelemetry pytest entry points in some envs
+addopts = "-p no:logfire"
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]
+extend-exclude = '''
+/(
+  \.venv
+  | data
+  | \.weights
+  | \.chainlit
+)/
+'''
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = [".venv", "data", ".weights", ".chainlit"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = [
+    "E501",   # line length handled by black
+    "B008",   # function calls in defaults (Typer/FastAPI pattern)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["visionguard"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.10"
+mypy_path = "src"
+packages = ["visionguard"]
+pretty = true
+show_error_codes = true
+warn_return_any = false
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+check_untyped_defs = true
+no_implicit_optional = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "clip.*",
+    "cv2.*",
+    "torch.*",
+    "torchvision.*",
+    "ultralytics.*",
+    "fast_alpr.*",
+    "chainlit.*",
+    "piexif.*",
+]
+ignore_missing_imports = true
